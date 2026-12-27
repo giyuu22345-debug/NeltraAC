@@ -1,0 +1,28 @@
+name: Build jar
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Giai nen
+        run: unzip -q Neltramc-source*.zip -d src
+
+      - name: Build
+        working-directory: src/Neltramc
+        run: bash gradlew :bukkit:shadowJar --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Neltramc-paper
+          path: src/Neltramc/bukkit/build/libs/Neltramc-paper.jar
+          if-no-files-found: error
